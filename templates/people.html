@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}<h1>{{ title }}</h1>
+<section class="panel"><form class="filters"><label>Name or email<input type="search" name="q" maxlength="100" value="{{ request.GET.q }}"></label><label>Order<select name="sort">
+<option value="name">Name A–Z</option><option value="desc" {% if request.GET.sort == "desc" %}selected{% endif %}>Name Z–A</option>
+<option value="group" {% if request.GET.sort == "group" %}selected{% endif %}>Blood group</option><option value="access" {% if request.GET.sort == "access" %}selected{% endif %}>Disabled first</option>
+</select></label><button>Search</button><a class="btn quiet" href="{{ request.path }}">Clear</a></form>
+{% if members %}<table aria-label="{{ title }}"><thead><tr><th>Name</th><th>Email</th><th>Group</th><th>Access</th><th>Details</th></tr></thead>
+<tbody>{% for person in members %}<tr><th scope="row">{{ person.label }}</th><td data-label="Email">{{ person.email }}</td><td data-label="Group">{{ person.group|default:"Unspecified" }}</td><td data-label="Access">{{ person.is_active|yesno:"Active,Disabled" }}</td><td data-label="Details"><a class="btn" href="/person/{{ person.pk }}/">Profile {% include "icon.html" with i="arrow" %}</a></td></tr>{% endfor %}</tbody></table>
+{% include 'pager.html' with page=members %}{% else %}<p class="empty">No matching accounts.</p>{% endif %}</section>{% endblock %}
+

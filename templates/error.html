@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<section class="panel narrow"><small>Error {{ status }}</small>
+<h1>{% if status == 429 %}Try again in five minutes{% elif status == 403 %}Access denied{% elif status == 404 %}Page unavailable{% else %}We couldn’t complete that action{% endif %}</h1>
+<a class="btn" href="{% if user.is_authenticated %}/dashboard/{% else %}/{% endif %}">{% if user.is_authenticated %}Back to overview{% else %}Back home{% endif %}</a></section>{% endblock %}

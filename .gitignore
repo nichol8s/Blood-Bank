@@ -2,5 +2,15 @@
 *.log
 *.pot
 *.pyc
-__pycache__
-db.sqlite3
+__pycache__/
+*.sqlite3*
+.venv/
+.env*
+!.env.example
+.local/
+staticfiles/
+.ruff_cache/
+*.key
+*.dpapi
+node_modules/
+

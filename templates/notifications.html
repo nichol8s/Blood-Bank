@@ -1,0 +1,18 @@
+<details class="activity">
+  <summary aria-label="{% if user.is_superuser %}Review queue{% else %}Notifications{% endif %}">
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M10 20q2 3 4 0"/>
+    </svg>
+    {% if alerts %}<i></i>{% endif %}
+  </summary>
+  <section class="popover">
+    <h2>{% if user.is_superuser %}Review queue{% else %}Recent decisions{% endif %}</h2>
+    <p class="hint">{% if user.is_superuser %}Up to five oldest pending records{% else %}Your last five reviews{% endif %}</p>
+    {% for note in alerts %}
+    <a href="/record/{{ note.pk }}/">
+      <b>{{ note.kind|title }} #{{ note.pk }} · {{ note.group_id }}</b>
+      <span>{{ note.status }} · {% firstof note.decided|date:"M j, H:i" note.created|date:"M j, H:i" %} UTC</span>
+    </a>
+    {% empty %}<p>No updates yet.</p>{% endfor %}
+  </section>
+</details>

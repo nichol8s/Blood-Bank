@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="row"><div><small>{{ person.portal }} · {{ person.is_active|yesno:"Active,Disabled" }}</small><h1>{{ person.label }}</h1><p>{{ person.email }}</p></div>
+<form action="/person/{{ person.pk }}/access/" method="post" data-confirm="Change sign-in access for {{ person.label }}?">{% csrf_token %}<input type="hidden" name="access" value="{{ person.is_active|yesno:'disable,enable' }}"><button>{{ person.is_active|yesno:"Disable,Enable" }} account</button></form></div>
+<form class="panel filters" method="post">{% include 'fields.html' %}<button>Save details</button></form>
+<section class="panel"><h2>Associated records</h2>{% include "entries.html" %}</section>{% endblock %}

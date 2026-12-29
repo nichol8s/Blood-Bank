@@ -1,0 +1,24 @@
+<div id="pulse" hidden>
+  <div class="pulse-art" aria-hidden="true">
+    <div class="mesh"></div>
+    <div class="halo"></div>
+    <svg class="beat" viewBox="0 0 1200 240" fill="none" preserveAspectRatio="none">
+      <path class="beam" d="M0 120H1200"/>
+      <path class="trace" pathLength="1" d="M0 120H382 Q400 120 408 110 T436 110 Q442 120 464 120 H514 L534 135 565 36 599 201 629 94 647 120H708 Q725 120 736 107 T769 111 Q775 120 795 120H1200"/>
+    </svg>
+    <div class="seal">
+      <svg viewBox="0 0 88 112" fill="none">
+        <path pathLength="1" d="M44 4 C37 26 6 54 6 71a38 37 0 1 0 76 0C82 54 51 26 44 4Z"/>
+        <path pathLength="1" d="M17 69H32L40 47 50 89 56 69H71"/>
+      </svg>
+      <strong>BLOOD BANK</strong>
+      <span>EVERY DROP MATTERS.</span>
+    </div>
+    <div class="burst"></div>
+  </div>
+  <div class="rush">
+    {% if not user.is_authenticated %}<a href="/login/">Log in</a>{% else %}<a href="/dashboard/">Dashboard</a>{% endif %}
+    <button type="button">Skip intro {% include "icon.html" with i="arrow" %}</button>
+  </div>
+</div>
+<script src="/static/introduction.js"></script>

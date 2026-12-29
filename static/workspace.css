@@ -1,0 +1,1061 @@
+/* Persistent rail and the two toolbar disclosures */
+.js .portal {
+  transition: padding-left var(--component) var(--silk);
+}
+aside {
+  transition: width var(--component) var(--silk);
+  overflow-x: hidden;
+}
+aside summary,
+.top summary,
+.peek summary {
+  list-style: none;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+aside summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  font-weight: 650;
+  padding: 14px;
+  min-height: 46px;
+}
+aside summary:after {
+  content: "⌄";
+  font-size: 1rem;
+  transition: rotate var(--interact);
+}
+aside details[open] summary:after {
+  rotate: 180deg;
+}
+aside nav details[open] > a {
+  animation: enter 0.23s var(--silk);
+}
+aside a[aria-current] {
+  box-shadow: inset 3px 0 var(--red);
+  view-transition-name: locator;
+}
+aside nav a {
+  white-space: nowrap;
+  min-height: 44px;
+}
+aside .brand {
+  white-space: nowrap;
+}
+.portal .top {
+  position: relative;
+  z-index: 8;
+  flex-wrap: nowrap;
+}
+.portal .top button,
+.portal .top summary {
+  min-width: 40px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+.fold svg {
+  fill: none;
+  stroke: var(--muted);
+}
+.drawer-x,
+.fold,
+.veil {
+  display: none !important;
+}
+.trail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  min-width: 0;
+}
+.trail span[aria-current] {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+.trail a {
+  flex: none;
+}
+.top .activity {
+  margin-left: auto;
+}
+.top .activity summary {
+  position: relative;
+  border-radius: var(--small);
+  color: var(--text);
+}
+.top summary:hover,
+.top details[open] summary {
+  background: var(--raised);
+}
+.activity i {
+  position: absolute;
+  top: 10px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.top .identity {
+  margin-left: 0;
+  max-width: 23%;
+  overflow-wrap: anywhere;
+}
+.identity b {
+  flex: none;
+}
+.top .user-menu {
+  margin-left: -12px;
+}
+.user-menu summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: rotate var(--interact);
+}
+.user-menu[open] summary::before {
+  rotate: 180deg;
+}
+.top .popover {
+  position: absolute;
+  right: 3%;
+  top: calc(100% - 6px);
+  background: var(--panel);
+  border: 1px solid #36363c;
+  border-radius: var(--r);
+  padding: 17px;
+  width: min(94%, 340px);
+  max-height: min(67dvh, 520px);
+  overflow: auto;
+  box-shadow: 0 22px 48px #0009;
+  z-index: 10;
+  animation: enter var(--component) var(--silk);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.top .popover h2 {
+  font-size: 1.1rem;
+}
+.top .popover p {
+  margin-bottom: 12px;
+}
+.top .popover a {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  padding: 11px 0;
+  width: 100%;
+}
+.top .popover span {
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+.user-menu .popover {
+  width: min(240px, 92%);
+}
+.portal .user-menu form button {
+  justify-content: flex-start;
+  padding: 8px 0;
+  color: var(--pink);
+}
+@media (min-width: 901px) {
+  .js .portal .fold {
+    display: flex !important;
+    margin-left: -12px;
+  }
+  .js .portal.folded {
+    --side: 84px;
+  }
+  .folded aside {
+    padding-inline: 14px;
+  }
+  .folded aside :is(.brand, summary, a, button) {
+    font-size: 0 !important;
+    gap: 0 !important;
+    margin: 0;
+    justify-content: center;
+  }
+  .folded aside a:not(.brand),
+  .folded aside button {
+    width: 52px;
+    height: 50px;
+  }
+  .folded aside summary {
+    min-height: 20px;
+    pointer-events: none;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 8px;
+    padding: 12px 0 0;
+  }
+  .folded aside summary:after {
+    display: none;
+  }
+}
+@media (max-width: 1140px) {
+  .trail > :not(:first-child) {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .portal .top {
+    position: sticky;
+    top: 0;
+  }
+  .js aside {
+    top: 0;
+    z-index: 55;
+    bottom: 0;
+    height: 100dvh;
+    padding-top: 23px;
+    max-width: 85vw;
+  }
+  .js aside.open {
+    animation: drawer-in var(--component) var(--silk);
+  }
+  .js .drawer-x {
+    display: flex !important;
+    position: absolute;
+    right: 7px;
+    top: 16px;
+    font-size: 1.75rem;
+    color: var(--text);
+    background: none;
+    border: none;
+  }
+  .veil:not([hidden]) {
+    display: block !important;
+    position: fixed;
+    inset: 0;
+    background: #000a;
+    z-index: 52;
+    animation: dim var(--interact);
+  }
+  html.drawer-active {
+    overflow: hidden;
+  }
+  .portal .top {
+    gap: 7px;
+  }
+  .top .user-menu {
+    margin-left: -3px;
+  }
+  .mast nav.open {
+    animation: enter var(--component) var(--silk);
+  }
+  .mast nav.open a {
+    min-width: 44px;
+  }
+  .portal .top .identity {
+    gap: 0;
+    font-size: 0;
+  }
+}
+@keyframes drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@media (max-width: 540px) {
+  .trail {
+    font-size: 0.8rem;
+  }
+  .portal .top {
+    gap: 3px;
+    padding-inline: 6px;
+  }
+  .top .user-menu summary {
+    min-width: 29px;
+  }
+  .portal .top .toggle {
+    min-width: 33px;
+  }
+  .demo {
+    font-size: 0.69rem;
+    padding: 4px 6px;
+  }
+}
+@media (max-width: 365px) {
+  .trail {
+    display: none;
+  }
+  .demo {
+    margin-right: auto;
+  }
+}
+/* Balances and movements */
+.monitor,
+.member-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--gap);
+}
+.member-progress {
+  grid-template-columns: 1fr 1.65fr;
+}
+.member-progress progress {
+  width: 100%;
+  height: 9px;
+  accent-color: var(--red);
+  margin: 16px 0 9px;
+}
+.member-progress p {
+  font-size: 0.92rem;
+}
+.metrics a,
+.balances a {
+  transition:
+    background var(--interact),
+    transform var(--interact),
+    border-color var(--interact);
+}
+.metrics a:hover,
+.balances a:hover {
+  transform: translateY(-3px);
+}
+.balances a[aria-current] {
+  background: var(--tint);
+  border-color: var(--red);
+}
+.balances a strong {
+  font-size: 1.52rem;
+  letter-spacing: -0.065em;
+}
+.balances a:nth-child(even) strong {
+  font-weight: 470;
+  color: #ffafb9;
+}
+.balances a:nth-child(5) strong,
+.balances a:nth-child(6) strong {
+  letter-spacing: -0.095em;
+}
+.balances a:nth-child(n + 7) strong {
+  font-variation-settings: "opsz" 40;
+}
+.balances meter {
+  transform-origin: left;
+  animation: fill-up 0.62s var(--silk) both;
+}
+.balances a:nth-child(even) meter {
+  animation-delay: 70ms;
+}
+@keyframes fill-up {
+  from {
+    transform: scaleX(0);
+  }
+}
+.ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 270px;
+  scroll-margin-top: 22px;
+}
+.ledger nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ledger nav a {
+  border-radius: 6px;
+  font-size: 0.82rem;
+  padding: 8px;
+  color: var(--muted);
+}
+.ledger nav a[aria-current] {
+  color: var(--text);
+  background: var(--raised);
+  box-shadow: 0 0 0 1px #ffffff26;
+}
+.key {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.key span {
+  color: var(--muted);
+  font-size: 0.91rem;
+}
+.key b {
+  color: var(--text);
+}
+.key span:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+  margin-right: 8px;
+  border-radius: 2px;
+}
+.key span + span:before {
+  background: var(--blue);
+}
+.plot {
+  display: flex;
+  gap: 1px;
+  padding-top: 4px;
+  min-height: 128px;
+  flex: 1;
+  align-items: stretch;
+  background: repeating-linear-gradient(to top, #ffffff0a 0 1px, transparent 1px 25%);
+  border-bottom: 1px solid var(--line);
+}
+.plot a {
+  flex: 1;
+  display: grid;
+  align-items: end;
+  position: relative;
+  min-width: 0;
+  min-height: 110px;
+  justify-items: center;
+  border-radius: 6px 6px 0 0;
+}
+.plot svg {
+  width: min(100%, 44px);
+  height: 100%;
+  position: absolute;
+  transform: scaleY(-1);
+}
+.plot rect {
+  fill: var(--red);
+  animation: fill-vertical 0.6s var(--silk);
+  transform-origin: top;
+}
+.plot rect + rect {
+  fill: var(--blue);
+}
+@keyframes fill-vertical {
+  from {
+    transform: scaleY(0);
+  }
+}
+.plot a:before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--muted);
+  border-radius: 50%;
+  transform: translateY(2px);
+}
+.plot a:is(:hover, :focus-visible) {
+  background: #ffffff0f;
+}
+.plot a span {
+  position: absolute;
+  bottom: 100%;
+  white-space: nowrap;
+  visibility: hidden;
+  background: var(--raised);
+  padding: 7px 12px;
+  color: var(--text);
+  border: 1px solid #4d4d53;
+  border-radius: var(--small);
+  font-size: 0.89rem;
+  z-index: 1;
+}
+.plot a:is(:hover, :focus-visible) span {
+  visibility: visible;
+  animation: enter var(--interact);
+}
+.plot a:nth-child(-n + 5) span {
+  left: 0;
+}
+.plot a:nth-last-child(-n + 5) span {
+  right: 0;
+  left: auto;
+}
+.ledger .hint {
+  font-size: 0.8rem;
+}
+@media (min-width: 1410px) {
+  .monitor .balances a {
+    padding: 11px;
+    gap: 6px;
+    grid-template-columns: 1fr;
+  }
+  .monitor .balances .state,
+  .monitor meter {
+    grid-column: 1;
+  }
+}
+@media (max-width: 1409px) {
+  .monitor {
+    grid-template-columns: 1fr;
+  }
+  .monitor .balances {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1000px) {
+  .member-progress {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 680px) {
+  .monitor .balances {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ledger .hint span:nth-child(2) {
+    display: none;
+  }
+  .plot {
+    gap: 0;
+  }
+  .plot a:nth-child(-n + 10) span {
+    left: 0;
+    right: auto;
+  }
+  .plot a:nth-last-child(-n + 10) span {
+    right: 0;
+    left: auto;
+  }
+}
+
+/* Member history and form feedback */
+.portal .row,
+.member-progress .timeline {
+  align-items: center;
+}
+.timeline {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  margin-top: 18px;
+}
+.timeline li {
+  position: relative;
+  padding-top: 23px;
+  width: 35%;
+  align-self: stretch;
+}
+.timeline li:last-child {
+  width: 30%;
+}
+.timeline b,
+.timeline time {
+  display: block;
+}
+.timeline b {
+  font-weight: 600;
+}
+.timeline time {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.timeline li:before,
+.timeline li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  background: var(--green);
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+}
+.timeline li:not(:last-child):after {
+  height: 2px;
+  width: 100%;
+  top: 8px;
+  opacity: 0.65;
+  border-radius: 0;
+  animation: fill-up var(--component) var(--silk) both;
+  transform-origin: left;
+}
+.timeline li:nth-child(2):after {
+  animation-delay: 0.23s;
+}
+.timeline li[aria-current]:before {
+  background: var(--gold);
+  box-shadow: 0 0 0 5px #fbc56618;
+}
+.timeline li[aria-current]:after,
+.timeline li.Pending:before {
+  background: var(--muted);
+}
+.timeline li:is(.Rejected, .Cancelled):before {
+  background: var(--pink);
+}
+.peek summary {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.peek summary:before {
+  content: "+";
+  font-size: 17px;
+  color: var(--pink);
+}
+.peek[open] summary:before {
+  content: "−";
+}
+.peek[open] > div {
+  animation: enter var(--component) var(--silk);
+  padding-bottom: 12px;
+}
+.peek .timeline {
+  display: grid;
+  gap: 7px;
+}
+.peek .timeline li {
+  width: auto;
+  padding: 0 0 0 17px;
+}
+.peek .timeline li:after {
+  display: none;
+}
+.peek .timeline li:before {
+  width: 7px;
+  height: 7px;
+  top: 6px;
+}
+.peek p {
+  font-size: 0.84rem;
+  margin-top: 4px;
+}
+.peek[open] {
+  min-width: 126px;
+}
+.state {
+  white-space: nowrap;
+}
+.recorded .state,
+.notice[role="status"] {
+  animation: confirmed var(--component) var(--silk) both;
+}
+@keyframes confirmed {
+  from {
+    opacity: 0;
+    translate: 0 -7px;
+    scale: 0.99;
+  }
+}
+.notice[role="status"] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.notice button {
+  border: none;
+  background: transparent;
+  min-height: 36px;
+  min-width: 36px;
+  color: inherit;
+  padding: 0;
+  font-size: 1.35rem;
+}
+form.guided [hidden] {
+  display: none !important;
+}
+.guided {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.guided > * {
+  grid-column: 1/-1;
+}
+.guided button.back {
+  grid-column: 1;
+  grid-row: auto;
+  justify-self: start;
+  background: transparent;
+  color: var(--text);
+}
+.guided .back:not([hidden]) ~ button:not([hidden]) {
+  grid-column: 2;
+}
+.guided progress {
+  width: 100%;
+  accent-color: var(--red);
+  height: 7px;
+}
+.guided progress::-webkit-progress-value,
+.member-progress progress::-webkit-progress-value {
+  transition: width var(--component) var(--silk);
+  border-radius: 9px;
+}
+.guided .progress-head {
+  font-size: 0.92rem;
+  color: var(--pink);
+  font-weight: 550;
+}
+.guided .review dl {
+  margin: 15px 0;
+}
+.review dd {
+  overflow-wrap: anywhere;
+}
+.field:focus-within label {
+  color: var(--text);
+  translate: 0 -2px;
+}
+.field label {
+  transition:
+    translate var(--interact),
+    color var(--interact);
+  color: #dfdfe6;
+}
+select:hover {
+  border-color: var(--muted);
+}
+form[aria-busy] button.primary {
+  pointer-events: none;
+  opacity: 0.8;
+}
+form[aria-busy] button.primary .icon {
+  animation: spin 1.1s linear infinite;
+}
+.fetching table {
+  opacity: 0.54;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fetching::after {
+    content: "";
+    display: block;
+    height: 6px;
+    background: linear-gradient(90deg, var(--line), #4b4b56, var(--line));
+    background-size: 200% 100%;
+    animation: shine 1.1s linear infinite;
+    border-radius: 4px;
+  }
+}
+@keyframes shine {
+  to {
+    background-position: -200% 0;
+  }
+}
+dialog.closing {
+  animation: dim var(--micro) reverse forwards;
+}
+dialog form.actions {
+  justify-content: flex-end;
+}
+input[type="date"] {
+  min-width: 0;
+  max-width: 100%;
+}
+a:has(.icon):hover .icon {
+  translate: 2px 0;
+}
+@media (max-width: 680px) {
+  .peek[open] {
+    width: 100%;
+  }
+  .peek summary {
+    min-height: 44px;
+  }
+  .timeline {
+    font-size: 0.8rem;
+  }
+  .timeline li {
+    padding-right: 6px;
+  }
+  .timeline time {
+    font-size: 0.72rem;
+  }
+  .member-progress .panel {
+    overflow-wrap: anywhere;
+  }
+  .guided {
+    grid-template-columns: 1fr;
+  }
+  .guided button.back,
+  .guided .back:not([hidden]) ~ button:not([hidden]) {
+    grid-column: 1;
+    justify-self: stretch;
+    margin-top: 0;
+  }
+}
+@media (max-width: 455px) {
+  .timeline {
+    display: grid;
+    gap: 12px;
+  }
+  .timeline li,
+  .timeline li:last-child {
+    width: 100%;
+    padding: 0 0 0 23px;
+  }
+  .timeline li:not(:last-child):after {
+    top: 12px;
+    left: 4px;
+    width: 2px;
+    height: calc(100% + 6px);
+    transform-origin: top;
+    animation-name: fill-vertical;
+  }
+  .trail {
+    flex: 1;
+  }
+  .trail > :first-child {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    min-width: 0;
+    flex: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal .top .user-menu[open] summary:before {
+    transition: none;
+  }
+}
+
+@media (min-width: 901px) {
+  .portal .top .toggle {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .trail {
+    flex: 1;
+    line-height: 1.15;
+  }
+  .trail > :first-child {
+    flex: 1;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+  .portal .top .demo {
+    flex: none;
+  }
+  .top .bell {
+    margin-left: 0;
+  }
+}
+@media (max-width: 389px) {
+  .trail {
+    display: none;
+  }
+}
+.balances a[aria-current] {
+  position: relative;
+}
+.balances a[aria-current]:after {
+  content: "✓";
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  padding: 1px 5px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  font-size: 0.75rem;
+}
+.peek > summary {
+  font-weight: 630;
+}
+.peek[open] .timeline li:last-child {
+  width: 100%;
+}
+
+.top details:not([open]) > .popover {
+  display: none;
+}
+.portal .top .popover form button {
+  margin: 0;
+  text-align: left;
+}
+.portal .trail {
+  overflow: hidden;
+}
+.portal aside nav a {
+  max-width: 100%;
+}
+
+.ledger .plot a:is(:focus-visible, :hover) span {
+  max-width: min(260px, 78vw);
+}
+.ledger,
+.panel#movements {
+  scroll-margin-top: 24px;
+}
+@media (max-width: 900px) {
+  .ledger,
+  .panel#movements {
+    scroll-margin-top: 78px;
+  }
+  .js .portal aside.open .drawer-x {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+@media (max-width: 1260px) {
+  .balances a .state {
+    white-space: normal;
+  }
+}
+button,
+summary,
+.btn {
+  -webkit-tap-highlight-color: transparent;
+}
+summary:active {
+  color: var(--pink);
+}
+.balances .state {
+  min-height: 28px;
+}
+
+.day-list {
+  display: none;
+}
+@media (max-width: 960px), (pointer: coarse) {
+  .day-list {
+    display: block;
+  }
+  .day-list summary {
+    cursor: pointer;
+    min-height: 44px;
+    color: var(--pink);
+    font-weight: 500;
+    padding-block: 11px;
+  }
+  .day-list ul {
+    list-style: none;
+    padding: 0;
+  }
+  .day-list li {
+    border-top: 1px solid var(--line);
+  }
+  .portal .ledger .day-list li a {
+    display: flex;
+    min-height: 44px;
+    font-variant-numeric: tabular-nums;
+    width: 100%;
+    font-size: 0.85rem;
+    justify-content: space-between;
+    color: var(--text);
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .day-list a span {
+    color: var(--muted);
+  }
+}
+@media (max-width: 370px) {
+  .portal .demo {
+    font-size: 0.68rem;
+  }
+  .portal .trail {
+    display: none;
+  }
+  .portal .top .demo {
+    margin-right: auto;
+  }
+}
+dialog .btn,
+dialog button {
+  overflow-wrap: anywhere;
+}
+
+/* Login uses the existing cell photograph. Long signup and review steps keep stable labels. */
+.sign-in .floating {
+  position: relative;
+}
+.sign-in .floating input {
+  min-height: 60px;
+  margin: 0;
+  padding: 23px 14px 7px;
+}
+.sign-in .floating label {
+  position: absolute;
+  top: 7px;
+  left: 15px;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transform: scale(0.79);
+  color: var(--muted);
+  transition:
+    transform var(--interact) var(--silk),
+    color var(--interact);
+  translate: none;
+}
+.sign-in .floating:not(:focus-within):has(:placeholder-shown) label {
+  transform: translateY(12px) scale(1);
+}
+.sign-in .floating:focus-within label {
+  color: var(--pink);
+}
+@media (min-width: 930px) {
+  .guest:has(main .narrow) {
+    isolation: isolate;
+  }
+  .guest:has(main .narrow):before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, #0a090b88, transparent 70%),
+      url(flow.webp) 115% 50% / min(76vw, 1120px) auto no-repeat;
+    mask-image: linear-gradient(90deg, transparent 21%, #000 65%, #000 95%, transparent);
+    mix-blend-mode: screen;
+    opacity: 0.58;
+  }
+  .guest main:has(.narrow) {
+    max-width: 1320px;
+    min-height: calc(100svh - 76px);
+    grid-template-columns: minmax(0, 530px) 1fr;
+    align-content: center;
+    padding-block: clamp(22px, 5vh, 72px);
+  }
+  .guest main:has(.narrow) > * {
+    grid-column: 1;
+  }
+  .guest .narrow {
+    margin-block: 0;
+    background: #121215f5;
+  }
+}
+
+/* Long ranges anchor value callouts toward the centre of narrow screens. */
+@media (max-width: 760px) {
+  .ledger .plot a span {
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 0.82rem;
+    width: max-content;
+    max-width: min(165px, 38vw) !important;
+    white-space: normal;
+  }
+
+  .ledger .plot:has(a:nth-child(14)) a:nth-child(-n + 7) span,
+  .ledger .plot:has(a:nth-child(30)) a:nth-child(-n + 15) span,
+  .ledger .plot a:nth-child(-n + 4) span {
+    left: 0;
+    right: auto;
+  }
+  .ledger .plot:has(a:nth-child(14)) a:nth-last-child(-n + 7) span,
+  .ledger .plot:has(a:nth-child(30)) a:nth-last-child(-n + 15) span,
+  .ledger .plot a:nth-last-child(-n + 3) span {
+    right: 0;
+    left: auto;
+  }
+}

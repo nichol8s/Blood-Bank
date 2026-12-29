@@ -1,0 +1,6 @@
+<label>Order<select name="sort">
+<option value="new">Newest first</option><option value="old" {% if request.GET.sort == 'old' %}selected{% endif %}>Oldest first</option>
+{% if kind %}<option value="units" {% if request.GET.sort == 'units' %}selected{% endif %}>Most units</option><option value="small" {% if request.GET.sort == 'small' %}selected{% endif %}>Fewest units</option>
+<option value="group" {% if request.GET.sort == 'group' %}selected{% endif %}>Blood group</option><option value="status" {% if request.GET.sort == 'status' %}selected{% endif %}>Decision</option>
+{% else %}<option value="high" {% if request.GET.sort == 'high' %}selected{% endif %}>Largest increase first</option><option value="low" {% if request.GET.sort == 'low' %}selected{% endif %}>Largest decrease first</option>{% endif %}
+</select></label>

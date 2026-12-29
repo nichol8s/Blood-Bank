@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% block content %}
+<div class="row heading">
+<div>{% if user.is_superuser %}<h1>Overview</h1><p>Inventory and review activity</p>{% else %}<h1>Welcome, {{ user.label }}</h1><p>{{ user.portal }} {% if user.group %} · Blood group {{ user.group }}{% endif %}</p>{% endif %}</div>
+<div class="actions">{% if user.is_superuser %}<a class="btn primary" href="/inventory/change/">{% include 'icon.html' with i="plus" %}Adjust inventory</a>
+{% else %}
+{% if user.role == 'donor' %}<a class="btn primary" href="/new/donation/">{% include 'icon.html' with i="drop" %}Submit donation</a>{% endif %}
+<a class="btn {% if user.role == 'patient' %}primary{% endif %}" href="/new/request/">{% include 'icon.html' with i="plus" %}Request blood</a>
+{% endif %}</div></div>
+{% if not user.is_superuser %}<h2>My blood requests</h2>{% endif %}
+<div class="metrics">{% for label,value,url in metrics %}
+<a class="panel" href="{{ url }}">
+<span>{{ label }}</span>{% include 'icon.html' with i='diagonal' %}<strong>{{ value }}</strong></a>{% endfor %}</div>
+{% if user.is_superuser %}<div class="monitor">{% include "stock.html" %}{% include "chart.html" %}</div>
+{% elif user.role == 'donor' %}<section class="panel row"><h2>My donations</h2><a href="/history/donation/">{{ counts.donationPending }} pending · {{ counts.donationApproved }} approved {% include 'icon.html' with i="arrow" %}</a></section>{% endif %}
+{% if not user.is_superuser %}
+<div class="member-progress">
+  <section class="panel">
+    <div class="row"><h2>Profile progress</h2><a href="/account/">{% if complete_fields == 3 %}Edit profile{% else %}Update profile{% endif %} {% include 'icon.html' with i="arrow" %}</a></div>
+    <progress value="{{ complete_fields }}" max="3" aria-label="Completed profile fields"></progress>
+    <p>{{ complete_fields }} of 3 fields · Name, email and blood group{% if user.role == "patient" %} (optional){% endif %}</p>
+  </section>
+  <section class="panel">
+    <div class="row"><h2>Latest {% if user.role == "patient" %}request{% else %}entry{% endif %}</h2>
+    {% with entry=entries.0 %}{% if entry %}<a href="/record/{{ entry.pk }}/">{{ entry.kind|title }} #{{ entry.pk }} {% include "icon.html" with i="arrow" %}</a></div>
+    {% include "timeline.html" with item=entry %}
+    {% else %}</div><p>After you submit, follow its progress here.</p>{% endif %}{% endwith %}
+  </section>
+</div>
+{% endif %}
+<section class="panel"><h2>Latest submissions</h2>{% include 'entries.html' %}</section>
+{% if not user.is_superuser %}<p class="hint">Administrative tracking only. For emergencies, contact local emergency services.</p>{% endif %}
+{% endblock %}
+
+

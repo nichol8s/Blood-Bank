@@ -1,0 +1,11 @@
+<section class="panel">
+<div class="row"><h2>Blood inventory</h2>{% if request.path == '/inventory/' %}<span>{{ total }} units in stock</span>{% else %}<a href="/inventory/">{{ total }} units in stock {% include 'icon.html' with i='arrow' %}</a>{% endif %}</div>
+<p class="hint">Low stock starts below 5 units. Bars compare each group with the largest balance.</p>
+<div class="balances">{% for stock in stocks %}
+<a href="{% url 'inventory' %}?group={{ stock.group|urlencode }}&amp;days={{ period }}#activity" {% if stock.group == selected_group %}aria-current="true"{% endif %} aria-label="{{ stock.group }}, {{ stock.units }} units, {{ stock.level }}. View movements">
+<strong>{{ stock.group }}</strong><span>{{ stock.units }} units</span>
+<meter min="0" max="{{ peak }}" value="{{ stock.units }}" aria-label="{{ stock.group }} relative to largest balance"></meter>
+<span class="state {{ stock.level|slugify }}">{{ stock.level }}</span></a>
+{% endfor %}</div>
+</section>
+

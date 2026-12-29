@@ -1,0 +1,1 @@
+<label>Blood group<select name="group"><option value="">All groups</option>{% for group in groups %}<option {% if request.GET.group == group %}selected{% endif %}>{{ group }}</option>{% endfor %}</select></label>

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block content %}
+<section class="panel narrow wide">
+<div class="row"><small>{{ item.created|date:"M j, Y · H:i" }} UTC</small><span class="state {{ item.status }}">{{ item.status }}</span></div>
+<h1>{{ title }}</h1>
+{% if item.status != "Pending" and form.errors %}<div class="notice error" role="alert" tabindex="-1">This decision is already final. Check the recorded outcome below.</div>{% endif %}{% include 'timeline.html' %}<dl>
+{% if user.is_superuser %}<dt>Submitted by</dt><dd><a href="/person/{{ item.owner_id }}/">{{ item.owner.label }} · {{ item.owner.portal }}</a></dd>{% endif %}
+<dt>Blood group</dt><dd>{{ item.group_id }}</dd><dt>Quantity</dt><dd>{{ item.units }} unit{{ item.units|pluralize }}</dd>
+{% if user.is_superuser %}<dt>In stock</dt><dd>{{ item.group.units }} units{% if item.kind == "request" and item.group.units < item.units and item.status == 'Pending' %} · Insufficient stock{% endif %}</dd>{% endif %}
+{% if item.decided %}<dt>Decision</dt><dd>{{ item.decided|date:"M j, Y · H:i" }} UTC</dd>
+{% if user.is_superuser %}<dt>Recorded by</dt><dd>{{ item.reviewer.email }}</dd>{% endif %}
+{% if item.reason %}<dt>Reason</dt><dd>{{ item.reason }}</dd>{% endif %}{% endif %}</dl>
+{% if item.status == 'Pending' %}{% if user.is_superuser %}
+<p>Approval will {% if item.kind == "donation" %}add to{% else %}deduct from{% endif %} recorded stock. This decision is administrative only. The submitter can see your reason. Omit personal and clinical details.</p>
+<form method="post" data-confirm="Save this final decision for {{ item.group_id }}, {{ item.units }} unit{{ item.units|pluralize }}?">{% include 'fields.html' %}<button class="primary">Record decision</button></form>
+{% else %}<p>Waiting for administrator review. You can cancel while pending.</p><form method="post" data-confirm="Cancel this {{ item.kind }} permanently?">{% include 'fields.html' %}<button>Cancel {{ item.kind }}</button></form>{% endif %}
+{% elif item.status == 'Approved' %}<p>Recorded inventory has been updated.</p>{% elif item.status == 'Rejected' %}<p>This entry was declined. Review the reason before submitting again.</p>{% else %}<p>Cancelled by the submitter.</p>{% endif %}
+<a href="/history/{{ item.kind }}/">Back to {{ item.kind }}s</a>
+</section>{% endblock %}
+
+

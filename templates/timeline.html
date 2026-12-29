@@ -1,0 +1,7 @@
+<ol class="timeline" aria-label="Progress">
+  <li><b>Submitted</b><time datetime="{{ item.created|date:'c' }}">{{ item.created|date:"M j, Y · H:i" }} UTC</time></li>
+  <li {% if item.status == 'Pending' %}aria-current="step"{% endif %}><b>{% if item.status == 'Pending' %}Awaiting review{% elif item.status == 'Cancelled' %}Closed by submitter{% else %}Reviewed{% endif %}</b></li>
+  <li class="{{ item.status }}"><b>{% if item.decided %}{{ item.status }}{% else %}Decision due{% endif %}</b>
+    {% if item.decided %}<time datetime="{{ item.decided|date:'c' }}">{{ item.decided|date:"M j, Y · H:i" }} UTC</time>{% endif %}
+  </li>
+</ol>

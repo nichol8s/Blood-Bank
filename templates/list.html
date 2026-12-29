@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<div class="row"><h1>{% if kind == 'request' %}Blood requests{% else %}Donations{% endif %}</h1>
+{% if not user.is_superuser %}<a class="btn primary" href="{% url 'create' kind %}">{% include 'icon.html' with i="plus" %}New {{ kind }}</a>{% endif %}</div>
+<section class="panel">
+<form class="filters">{% include 'search.html' %}
+<label>Status<select name="status"><option value="">All decisions</option>{% for status in states %}<option {% if request.GET.status == status %}selected{% endif %}>{{ status }}</option>{% endfor %}</select></label>
+{% include "filter.html" %}
+{% include 'ordering.html' %}
+<button>Apply</button><a href="{{ request.path }}" class="btn quiet">Clear</a></form>
+{% include 'entries.html' %}</section>{% endblock %}
+

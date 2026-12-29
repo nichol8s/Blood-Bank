@@ -1,0 +1,1 @@
+<label>Find a record<input name="q" type="search" maxlength="80" placeholder="{% if user.is_superuser %}ID, group or name{% else %}ID or group{% endif %}" value="{{ request.GET.q }}"></label>

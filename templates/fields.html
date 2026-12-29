@@ -1,0 +1,8 @@
+{% csrf_token %}
+{% if form.errors %}<div class="notice error" role="alert" tabindex="-1">Please check the form. {{ form.non_field_errors }}{% for field in form.hidden_fields %}{{ field.errors }}{% endfor %}</div>{% endif %}
+{% for field in form.hidden_fields %}{{ field }}{% endfor %}
+{% for field in form.visible_fields %}
+<div class="field"><label{% if field.id_for_label %} for="{{ field.id_for_label }}"{% endif %}>{{ field.label }}</label>{{ field }}
+{% if field.help_text %}<div id="{{ field.auto_id }}_helptext" class="hint">{{ field.help_text|safe }}</div>{% endif %}
+{{ field.errors }}</div>
+{% endfor %}

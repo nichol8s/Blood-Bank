@@ -1,0 +1,36 @@
+<section class="panel ledger" id="activity">
+  <div class="row">
+    <h2>Inventory activity{% if selected_group %} · {{ selected_group }}{% endif %}</h2>
+    <nav aria-label="Activity period">
+      <a {% if period == 7 %}aria-current="true"{% endif %} href="{% querystring days=7 page=None %}#activity">7 days</a>
+      <a {% if period == 14 %}aria-current="true"{% endif %} href="{% querystring days=14 page=None %}#activity">14 days</a>
+      <a {% if period == 30 %}aria-current="true"{% endif %} href="{% querystring days=30 page=None %}#activity">30 days</a>
+    </nav>
+  </div>
+  <div class="key"><span>Added <b>{{ added }}</b></span><span>Removed <b>{{ removed }}</b></span><small>Units · UTC</small></div>
+  <div class="plot">
+    {% for day,gain,loss in points %}
+    <a href="/inventory/?day={{ day|date:'Y-m-d' }}{% if selected_group %}&amp;group={{ selected_group|urlencode }}{% endif %}&amp;days={{ period }}#movements"
+       aria-label="{{ day|date:'M j, Y' }}. {{ gain }} added, {{ loss }} removed. View movements" data-date="{{ day|date:'Y-m-d' }}" data-added="{{ gain }}" data-removed="{{ loss }}">
+      <svg aria-hidden="true" viewBox="0 0 40 100" preserveAspectRatio="none">
+        <rect x="3" y="0" width="15" height="{% widthratio gain scale 100 %}" rx="2"/>
+        <rect x="21" y="0" width="15" height="{% widthratio loss scale 100 %}" rx="2"/>
+      </svg>
+      <span>{{ day|date:"M j" }} · +{{ gain }} / −{{ loss }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="row hint"><span>{{ points.0.0|date:"M j" }}</span><span>{% if not added and not removed %}No movements in this period{% else %}Select a day to see movements{% endif %}</span><span>Today</span></div>
+  <details class="day-list">
+    <summary>Daily totals</summary>
+    <ul>
+      {% for day,gain,loss in points %}
+      <li><a href="/inventory/?day={{ day|date:'Y-m-d' }}{% if selected_group %}&amp;group={{ selected_group|urlencode }}{% endif %}&amp;days={{ period }}#movements">
+        <time datetime="{{ day|date:'Y-m-d' }}">{{ day|date:"M j" }}</time>
+        <span>+{{ gain }} added · −{{ loss }} removed</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+  </details>
+</section>
+

@@ -1,0 +1,317 @@
+#pulse[hidden] {
+  display: none;
+}
+.opening {
+  overflow: hidden;
+}
+#pulse {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  isolation: isolate;
+  pointer-events: none;
+  animation: unveil 4.2s linear both;
+}
+.pulse-art,
+.mesh,
+.halo,
+.burst {
+  position: absolute;
+  inset: 0;
+}
+.pulse-art {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #030304;
+  animation: curtain 4.2s both;
+}
+.mesh {
+  background:
+    linear-gradient(#ff5e750e 1px, transparent 1px),
+    linear-gradient(90deg, #ff5e750e 1px, transparent 1px);
+  background-size: clamp(36px, 5vw, 90px) clamp(36px, 5vw, 90px);
+  mask-image: radial-gradient(ellipse, #000 10%, transparent 73%);
+  animation: mesh-in 2.8s both;
+}
+.halo,
+.burst {
+  background: radial-gradient(closest-side, #e2052b3b, transparent);
+  animation: heartbeat 2.6s both;
+}
+.beat {
+  width: 100%;
+  height: clamp(98px, 20vw, 310px);
+  transform-origin: center;
+  animation: fold 2.16s both;
+}
+.beam,
+.trace {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.beam {
+  stroke: #ba2539;
+  stroke-width: 1;
+  animation: line-in 0.69s both;
+}
+.trace {
+  stroke: #ff334f;
+  stroke-width: 2;
+  stroke-dasharray: 0.32 1;
+  animation: race 1.13s 0.67s cubic-bezier(0.28, 0.13, 0.5, 0.94) both;
+  filter: drop-shadow(0 0 6px #ff2449);
+}
+.seal {
+  grid-area: 1/1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+}
+.seal svg {
+  width: clamp(55px, 7vw, 94px);
+  stroke: #ff4054;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  animation: form-mark 1.66s 1.53s var(--silk) both;
+}
+.seal path {
+  stroke-dasharray: 1;
+  animation: etch 0.89s 1.56s var(--silk) both;
+}
+.seal path + path {
+  animation-delay: 1.94s;
+  stroke: #fff;
+}
+.seal strong,
+.seal span {
+  letter-spacing: 0.23em;
+  padding-left: 0.23em;
+  line-height: 1.2;
+  animation: inscribe 0.56s 2.42s var(--silk) both;
+}
+.seal strong {
+  font-size: clamp(1.5rem, 6.35vw, 5.6rem);
+  font-weight: 600;
+  margin: 30px auto 14px;
+}
+.seal span {
+  font-size: clamp(0.64rem, 1.12vw, 1rem);
+  letter-spacing: 0.44em;
+  padding-left: 0.44em;
+  color: #ff8390;
+  animation-delay: 2.64s;
+}
+.burst {
+  background: radial-gradient(circle closest-side, #ed12324d, #ed123213 74%, transparent);
+  animation: propagate 0.9s 3.29s both;
+}
+.rush {
+  position: absolute;
+  bottom: max(5%, env(safe-area-inset-bottom));
+  right: 5%;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  pointer-events: auto;
+  font-size: 0.94rem;
+}
+.rush button {
+  border-radius: 28px;
+  padding-inline: 20px;
+  background: #101014;
+}
+.rush a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+@keyframes unveil {
+  0%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes curtain {
+  0%,
+  77% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes mesh-in {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  40%,
+  68% {
+    opacity: 1;
+  }
+}
+@keyframes heartbeat {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.36);
+  }
+  27% {
+    opacity: 0.34;
+  }
+  46% {
+    transform: scale(0.93);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.64);
+    opacity: 0.4;
+  }
+}
+@keyframes race {
+  from {
+    stroke-dashoffset: 0.32;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes fold {
+  0%,
+  67% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.026, 0.04);
+    opacity: 0;
+  }
+}
+@keyframes line-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 50%);
+  }
+  to {
+    opacity: 0.6;
+    clip-path: inset(0);
+  }
+}
+@keyframes form-mark {
+  0% {
+    transform: translateY(65%) scale(0.25);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(65%);
+  }
+  71%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes etch {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes inscribe {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+@keyframes propagate {
+  0% {
+    opacity: 0;
+    transform: scale(0.04);
+  }
+  37% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+.opening .mast,
+.opening .copy > *,
+.opening .specimen,
+.opening .scroll {
+  animation: arrive var(--cinema) var(--silk) both;
+  animation-delay: 3.38s;
+}
+.opening .specimen {
+  animation-delay: 3.28s;
+}
+.opening .copy h1 {
+  animation-delay: 3.46s;
+}
+.opening .copy p {
+  animation-delay: 3.56s;
+}
+.opening .copy .actions,
+.opening .scroll {
+  animation-delay: 3.61s;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+.quiet-start .mast {
+  animation: gentle 0.15s ease-out;
+}
+@keyframes gentle {
+  from {
+    opacity: 0.85;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pulse {
+    display: none;
+  }
+  .opening {
+    overflow: auto;
+  }
+  .quiet-start .mast {
+    animation: gentle 0.15s ease-out !important;
+  }
+}
+.beat {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  translate: 0 -50%;
+}
+.seal {
+  position: relative;
+  grid-area: 1/1;
+}
+.seal svg {
+  overflow: visible;
+}
+#pulse .rush {
+  animation: gentle 0.28s 0.1s both;
+}

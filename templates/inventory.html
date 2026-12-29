@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<div class="row"><h1>Inventory</h1><a href="/inventory/change/{% if request.GET.group in groups %}?group={{ request.GET.group|urlencode }}{% endif %}" class="btn primary">{% include "icon.html" with i="plus" %}Adjust inventory</a></div>
+{% include 'stock.html' %}
+{% include 'chart.html' %}
+<section class="panel" id="movements"><h2>Stock movements{% if selected_group %} · {{ selected_group }}{% endif %}</h2>
+<form class="filters" action="#movements">
+<input type="hidden" name="days" value="{{ period }}">
+<label>Reason or administrator<input name="q" type="search" maxlength="100" value="{{ request.GET.q }}"></label>
+<label>Date (UTC)<input type="date" name="day" value="{{ day|date:'Y-m-d' }}"></label>
+{% include "ordering.html" %}{% include 'filter.html' %}<button>Filter</button><a class="btn quiet" href="/inventory/">Clear</a></form>
+{% if moves %}<table aria-label="Stock movements"><thead><tr><th>Date (UTC)</th><th>Group</th><th>Change</th><th>Balance</th><th>Source or reason</th><th>Administrator</th></tr></thead>
+<tbody>{% for move in moves %}<tr><th scope="row">{{ move.created|date:"M j, Y · H:i" }}</th><td data-label="Group">{{ move.group_id }}</td><td data-label="Change">{{ move.delta|stringformat:"+d" }}</td><td data-label="Balance">{{ move.balance }}</td><td data-label="Source">{% if move.source_id %}<a href="/record/{{ move.source_id }}/">{{ move.reason }}</a>{% else %}{{ move.reason }}{% endif %}</td><td data-label="Administrator">{{ move.actor.email }}</td></tr>{% endfor %}</tbody></table>
+{% include 'pager.html' with page=moves %}{% else %}<p class="empty">No stock changes recorded.</p>{% endif %}</section>{% endblock %}
+
